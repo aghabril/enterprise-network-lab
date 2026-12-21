@@ -1,0 +1,14 @@
+// SRV1 - BIND DNS
+// Path: /etc/bind/named.conf.local
+
+// Forward lookup zone for internal hostnames.
+zone "campus.test" {
+    type master;
+    file "/etc/bind/db.campus.test";
+};
+
+// Reverse lookup zone for 10.10.0.0/24
+zone "0.10.10.in-addr.arpa" {
+    type master;
+    file "/etc/bind/db.10.10.0";
+};

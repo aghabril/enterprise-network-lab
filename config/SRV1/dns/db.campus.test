@@ -1,0 +1,21 @@
+; SRV1 - BIND DNS
+; Path: /etc/bind/db.campus.test
+; Forward lookup zone for campus.test
+
+
+$TTL    300
+@       IN      SOA     srv1.campus.test.       root.campus.test. (
+                        2026121301  ; Serial
+                        3600        ; Refresh
+                        600         ; Retry
+                        604800      ; Expire
+                        300 )       ; Negative Cache TTL
+;
+@       IN      NS      srv1.campus.test.
+srv1    IN              A               10.10.0.194
+srv2    IN              A               10.10.0.195
+dsw1    IN              A               10.10.0.209
+asw1    IN              A               10.10.0.210
+asw2    IN              A               10.10.0.211
+asw3    IN              A               10.10.0.212
+r1      IN              A               10.10.0.225

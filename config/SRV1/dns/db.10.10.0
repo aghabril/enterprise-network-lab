@@ -1,0 +1,21 @@
+; SRV1 - BIND DNS
+; Path: /etc/bind/db.10.10.0
+; Reverse lookup zone for 10.10.0.0/24
+
+
+$TTL    300
+@       IN      SOA     srv1.campus.test. root.campus.test. (
+                        2026121301        ; Serial
+                        3600              ; Refresh
+                        600               ; Retry
+                        604800            ; Expire
+                        300 )             ; Negative Cache TTL
+;
+@       IN      NS      srv1.campus.test.
+194        IN      PTR     srv1.campus.test.
+195        IN      PTR     srv2.campus.test.
+209        IN      PTR     dsw1.campus.test.
+210        IN      PTR     asw1.campus.test.
+211        IN      PTR     asw2.campus.test.
+212        IN      PTR     asw3.campus.test.
+225        IN      PTR     r1.campus.test.

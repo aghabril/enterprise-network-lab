@@ -1,0 +1,24 @@
+// SRV1 - BIND DNS
+// Path: /etc/bind/named.conf.options
+
+
+// acl to allow the whole subnet 10.10.0.0/24 and 127.0.0.1 except for the guest subnet 10.10.0.64/26
+acl no-guest {
+    !10.10.0.64/26;
+    10.10.0.0/24;
+    127.0.0.1;
+};
+
+options {
+    directory "/var/cache/bind";
+    forwarders {
+        8.8.8.8;
+    };
+    forward only;
+    recursion yes;
+    allow-recursion { no-guest; };
+    allow-query { no-guest; };
+    listen-on { 10.10.0.194; 127.0.0.1; };
+    dnssec-validation auto;
+    listen-on-v6 { none; };
+};

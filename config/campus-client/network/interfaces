@@ -1,0 +1,6 @@
+# Campus Client - Network Configuration
+# Path: /etc/network/interfaces
+# Obtain network settings dynamically from the campus DHCP server.
+
+auto eth0
+iface eth0 inet dhcp

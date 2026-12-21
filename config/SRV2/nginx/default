@@ -1,0 +1,29 @@
+# SRV2 - Nginx
+# Path: /etc/nginx/sites-available/default
+
+# Redirect HTTP requests to HTTPS, preserving the request URI.
+server {
+    listen 10.10.0.195:80 default_server;
+    return 301 https://srv2.campus.test$request_uri;
+}
+
+# Engineering HTTPS web server.
+server {
+    listen 10.10.0.195:443 ssl default_server;
+
+    # Lab-generated self-signed TLS certificate.
+    ssl_certificate /etc/nginx/ssl/srv2.crt;
+    ssl_certificate_key /etc/nginx/ssl/srv2.key;
+
+    # Restrict connections to TLS 1.2 and 1.3.
+    ssl_protocols TLSv1.2 TLSv1.3;
+
+    root /var/www/html;
+    index index.html;
+    server_name srv2.campus.test;
+
+    location / {
+        try_files $uri $uri/ =404;
+        autoindex off;
+    }
+}

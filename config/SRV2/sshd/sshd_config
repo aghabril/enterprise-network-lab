@@ -1,0 +1,31 @@
+# SRV2 - OpenSSH/SFTP
+# Path: /etc/ssh/sshd_config
+
+Include /etc/ssh/sshd_config.d/*.conf
+
+Port 22
+ListenAddress 10.10.0.195
+
+# Authentication restrictions
+PermitRootLogin no
+AllowUsers engineering
+PasswordAuthentication yes
+PermitEmptyPasswords no
+KbdInteractiveAuthentication no
+UsePAM yes
+
+PrintMotd no
+
+# Allow clients to pass locale environment variables.
+AcceptEnv LANG LC_*
+
+# Use the built-in SFTP subsystem.
+Subsystem sftp internal-sftp
+
+# Restrict the engineering account to SFTP within its chroot.
+# Disable interactive shell access and forwarding.
+Match User engineering
+    ChrootDirectory /srv/sftp/engineering
+    ForceCommand internal-sftp
+    DisableForwarding yes
+    PermitTTY no

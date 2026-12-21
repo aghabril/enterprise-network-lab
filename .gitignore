@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Credentials and private keys
+*.key
+*.hash
+ssh_host_*
+*.tdb
+.env
+
+# Temporary and backup files
+*.bak
+*.tmp
+*.swp
+
+# Operating system files
+Thumbs.db
+Desktop.ini
+.DS_Store
