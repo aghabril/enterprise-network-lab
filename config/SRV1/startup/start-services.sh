@@ -9,6 +9,14 @@ mkdir -p /run/kea
 mkdir -p /run/named
 mkdir -p /run/samba
 
+# Prevent duplicate Kea instances and remove stale PID files
+if pgrep -x kea-dhcp4 > /dev/null; then
+    echo "Kea is already running. Aborting startup." >&2
+    exit 1
+fi
+
+rm -f /run/kea/kea-dhcp4.kea-dhcp4.pid
+
 # Recreate the Samba account with consistent UID/GID values
 # to preserve ownership of persistent shared files.
 if ! getent group campususer > /dev/null; then

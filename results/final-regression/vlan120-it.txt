@@ -1,0 +1,140 @@
+root@Campus-Client:~# python3 verification_tests.py
+Valid VLANs
+VLAN 101
+VLAN 102
+VLAN 103
+VLAN 110
+VLAN 120
+VLAN 130
+Enter the VLAN to test: 120
+Pinging Engineering gateway
+Expected result: Reachable
+10.10.0.1 is Reachable.
+Result: Pass
+
+Pinging Engineering host
+Expected result: Reachable
+10.10.0.6 is Reachable.
+Result: Pass
+
+Pinging Sales gateway
+Expected result: Reachable
+10.10.0.129 is Reachable.
+Result: Pass
+
+Pinging Sales host
+Expected result: Reachable
+10.10.0.134 is Reachable.
+Result: Pass
+
+Pinging Administration gateway
+Expected result: Reachable
+10.10.0.161 is Reachable.
+Result: Pass
+
+Pinging Administration host
+Expected result: Reachable
+10.10.0.166 is Reachable.
+Result: Pass
+
+Pinging Servers gateway
+Expected result: Reachable
+10.10.0.193 is Reachable.
+Result: Pass
+
+Pinging SRV1
+Expected result: Reachable
+10.10.0.194 is Reachable.
+Result: Pass
+
+Pinging SRV2
+Expected result: Reachable
+10.10.0.195 is Reachable.
+Result: Pass
+
+Pinging IT gateway
+Expected result: Reachable
+10.10.0.209 is Reachable.
+Result: Pass
+
+Pinging IT host
+Expected result: Reachable
+10.10.0.214 is Reachable.
+Result: Pass
+
+Pinging Guest gateway
+Expected result: Reachable
+10.10.0.65 is Reachable.
+Result: Pass
+
+Pinging Guest host
+Expected result: Reachable
+10.10.0.66 is Reachable.
+Result: Pass
+
+Pinging Google
+Expected result: Reachable
+google.com is Reachable.
+Result: Pass
+
+Pinging External IP
+Expected result: Reachable
+8.8.8.8 is Reachable.
+Result: Pass
+
+Verify internal records
+Expected result: Address resolved
+Result: Address resolved
+DNS response: 10.10.0.195
+Test: Passed
+
+Verify external resolution through SRV1
+Expected result: Address resolved
+Result: Address resolved
+DNS response: 142.251.215.78
+Test: Passed
+
+Verify direct access to public DNS
+Expected result: Address resolved
+Result: Address resolved
+DNS response: 142.251.215.78
+Test: Passed
+
+
+Attempting SFTP connection to SRV2
+If connected, verify file access and enter 'exit' when finished.
+engineering@srv2.campus.test's password:
+Connected to srv2.campus.test.
+sftp> ls
+srv2.crt         test.txt         testupload.txt
+sftp> exit
+
+Attempting Samba connection to SRV1
+If connected, verify share access and enter 'exit' when finished.
+Password for [WORKGROUP\campususer]:
+Try "help" to get a list of possible commands.
+smb: \> ls
+  .                                   D        0  Wed Dec 16 05:17:48 2026
+  ..                                  D        0  Wed Dec 16 05:17:48 2026
+  testsmb.txt                         A        0  Wed Dec 16 05:17:48 2026
+  test.txt                            A        6  Tue Dec 15 06:10:15 2026
+
+                1055758772 blocks of size 1024. 1001473460 blocks available
+smb: \> exit
+
+Attempting to access http server http://10.10.0.195
+<html>
+<head><title>301 Moved Permanently</title></head>
+<body>
+<center><h1>301 Moved Permanently</h1></center>
+<hr><center>nginx/1.24.0 (Ubuntu)</center>
+</body>
+</html>
+VLAN 120
+Reachability tests: 15
+Passed: 15
+Failed: 0
+
+Total DNS tests: 3
+Tests passed: 3
+Tests failed: 0

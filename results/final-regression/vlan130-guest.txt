@@ -1,0 +1,124 @@
+root@Campus-Client:~# python3 verification_tests.py
+Valid VLANs
+VLAN 101
+VLAN 102
+VLAN 103
+VLAN 110
+VLAN 120
+VLAN 130
+Enter the VLAN to test: 130
+Pinging Engineering gateway
+Expected result: Unreachable
+10.10.0.1 is Unreachable.
+Result: Pass
+
+Pinging Engineering host
+Expected result: Unreachable
+10.10.0.6 is Unreachable.
+Result: Pass
+
+Pinging Sales gateway
+Expected result: Unreachable
+10.10.0.129 is Unreachable.
+Result: Pass
+
+Pinging Sales host
+Expected result: Unreachable
+10.10.0.134 is Unreachable.
+Result: Pass
+
+Pinging Administration gateway
+Expected result: Unreachable
+10.10.0.161 is Unreachable.
+Result: Pass
+
+Pinging Administration host
+Expected result: Unreachable
+10.10.0.166 is Unreachable.
+Result: Pass
+
+Pinging Servers gateway
+Expected result: Unreachable
+10.10.0.193 is Unreachable.
+Result: Pass
+
+Pinging SRV1
+Expected result: Unreachable
+10.10.0.194 is Unreachable.
+Result: Pass
+
+Pinging SRV2
+Expected result: Unreachable
+10.10.0.195 is Unreachable.
+Result: Pass
+
+Pinging IT gateway
+Expected result: Unreachable
+10.10.0.209 is Unreachable.
+Result: Pass
+
+Pinging IT host
+Expected result: Unreachable
+10.10.0.214 is Unreachable.
+Result: Pass
+
+Pinging Guest gateway
+Expected result: Reachable
+10.10.0.65 is Reachable.
+Result: Pass
+
+Pinging Guest host
+Expected result: Reachable
+10.10.0.66 is Reachable.
+Result: Pass
+
+Pinging Google
+Expected result: Reachable
+google.com is Reachable.
+Result: Pass
+
+Pinging External IP
+Expected result: Reachable
+8.8.8.8 is Reachable.
+Result: Pass
+
+Verify internal records
+Expected result: Address not resolved
+Result: Address not resolved
+DNS response: No answer
+Test: Passed
+
+Verify external resolution through SRV1
+Expected result: Address not resolved
+Result: Address not resolved
+DNS response: No answer
+Test: Passed
+
+Verify direct access to public DNS
+Expected result: Address resolved
+Result: Address resolved
+DNS response: 142.251.215.78
+Test: Passed
+
+
+Attempting SFTP connection to SRV2
+If connected, verify file access and enter 'exit' when finished.
+ssh: Could not resolve hostname srv2.campus.test: Name or service not known
+Connection closed.
+Connection closed
+
+Attempting Samba connection to SRV1
+If connected, verify share access and enter 'exit' when finished.
+Password for [WORKGROUP\campususer]:
+do_connect: Connection to 10.10.0.194 failed (Error NT_STATUS_HOST_UNREACHABLE)
+
+Attempting to access http server http://10.10.0.195
+curl: (7) Failed to connect to 10.10.0.195 port 80 after 1 ms: Couldn't connect to server
+VLAN 130
+Reachability tests: 15
+Passed: 15
+Failed: 0
+
+Total DNS tests: 3
+Tests passed: 3
+Tests failed: 0

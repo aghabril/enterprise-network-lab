@@ -5,6 +5,7 @@ RUN apt-get update && \
         openssh-client \
         smbclient \
         isc-dhcp-client \
+		python3 \
         netcat-openbsd && \
     rm -rf /var/lib/apt/lists/*
 
